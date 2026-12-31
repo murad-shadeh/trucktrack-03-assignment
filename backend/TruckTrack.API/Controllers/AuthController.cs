@@ -37,5 +37,13 @@ namespace TruckTrack.API.Controllers
             await authService.ChangePasswordAsync(userId, dto);
             return NoContent();
         }
+        // the register endpoint
+        [AllowAnonymous]
+        [HttpPost("register")]
+        public async Task<ActionResult<RegisterResponseDto>> Register(RegisterRequestDto dto)
+        {
+            var account = await authService.RegisterAsync(dto);
+            return StatusCode(StatusCodes.Status201Created, account);
+        }
     }
 }

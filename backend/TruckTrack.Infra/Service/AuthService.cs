@@ -14,7 +14,8 @@ namespace TruckTrack.Infra.Service
         IPasswordHasher hasher,
         ITokenService tokens,
         IValidator<CreateAccountRequestDto> createAccountValidator,
-        IValidator<ChangePasswordRequestDto> changePasswordValidator) : IAuthService
+        IValidator<ChangePasswordRequestDto> changePasswordValidator,
+        IValidator<RegisterRequestDto> registerValidator) : IAuthService
     {
         public async Task<LoginResponseDto> LoginAsync(LoginRequestDto dto)
         {
@@ -82,6 +83,37 @@ namespace TruckTrack.Infra.Service
             user.PasswordHash = hasher.Hash(dto.NewPassword);
             user.MustChangePassword = false;
             await users.SaveChangesAsync();
+        }
+        // The register method:
+        public async Task<RegisterResponseDto> RegisterAsync(RegisterRequestDto dto)
+        {
+            await registerValidator.ValidateAndThrowAsync(dto);
+
+            var email = dto.Email.Trim().ToLowerInvariant();
+
+            if (await users.GetByEmailAsync(email) is not null)
+                throw new ConflictException("This email is already registered.");
+
+            // self-registered users are always drivers so the role never comes from the client
+            var role = await users.GetRoleByNameAsync(RoleNames.Driver)
+                ?? throw new BusinessRuleException("Driver role is missing.");
+
+            var user = new User
+            {
+                RoleId = role.Id,
+                Role = role,
+                FullName = dto.FullName.Trim(),
+                Email = email,
+                PhoneNumber = dto.PhoneNumber.Trim(),
+                PasswordHash = hasher.Hash(dto.Password),
+                IsActive = true,
+                MustChangePassword = false // here means they chose their own password
+            };
+
+            await users.AddAsync(user);
+            await users.SaveChangesAsync();
+
+            return new RegisterResponseDto(user.Id, user.FullName, user.Email);
         }
     }
 }

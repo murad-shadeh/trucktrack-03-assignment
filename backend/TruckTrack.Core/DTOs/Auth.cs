@@ -20,4 +20,15 @@
         bool MustChangePassword);
 
     public record ChangePasswordRequestDto(string CurrentPassword, string NewPassword);
+    // The register
+    public record RegisterRequestDto(
+        string FullName,
+        string Email,
+        string PhoneNumber,
+        string Password,
+        string ConfirmPassword);
+
+    public record RegisterResponseDto(int Id, string FullName, string Email);
+
+
 }

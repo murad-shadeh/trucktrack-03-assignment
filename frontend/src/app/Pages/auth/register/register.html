@@ -1,0 +1,194 @@
+<div class="auth">
+  <aside class="brand">
+    <div class="waves" aria-hidden="true">
+      <svg class="wave w1" viewBox="0 0 2880 320" preserveAspectRatio="none">
+        <path
+          d="M0,160 C240,96 480,96 720,160 C960,224 1200,224 1440,160 C1680,96 1920,96 2160,160 C2400,224 2640,224 2880,160 L2880,320 L0,320 Z"
+        ></path>
+      </svg>
+      <svg class="wave w2" viewBox="0 0 2880 320" preserveAspectRatio="none">
+        <path
+          d="M0,160 C240,96 480,96 720,160 C960,224 1200,224 1440,160 C1680,96 1920,96 2160,160 C2400,224 2640,224 2880,160 L2880,320 L0,320 Z"
+        ></path>
+      </svg>
+      <svg class="wave w3" viewBox="0 0 2880 320" preserveAspectRatio="none">
+        <path
+          d="M0,160 C240,96 480,96 720,160 C960,224 1200,224 1440,160 C1680,96 1920,96 2160,160 C2400,224 2640,224 2880,160 L2880,320 L0,320 Z"
+        ></path>
+      </svg>
+      <svg class="wave w4" viewBox="0 0 2880 320" preserveAspectRatio="none">
+        <path
+          d="M0,160 C240,96 480,96 720,160 C960,224 1200,224 1440,160 C1680,96 1920,96 2160,160 C2400,224 2640,224 2880,160 L2880,320 L0,320 Z"
+        ></path>
+      </svg>
+    </div>
+
+    <a routerLink="/" class="logo" aria-label="TruckTrack home">
+      <svg
+        width="30"
+        height="30"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M2 6h12v10H2z"></path>
+        <path d="M14 9.5h4l3.5 3.5v3H14"></path>
+        <circle cx="6" cy="17.5" r="2"></circle>
+        <circle cx="17.5" cy="17.5" r="2"></circle>
+      </svg>
+      TruckTrack
+    </a>
+
+    <div class="pitch">
+      <h2>Join the fleet.</h2>
+      <p>
+        Create your driver account to see your trips, share your live location and record
+        deliveries.
+      </p>
+      <div class="route" aria-hidden="true">
+        <span class="stop"></span>
+        <svg
+          class="truck"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#fff"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 6h12v10H2z"></path>
+          <path d="M14 9.5h4l3.5 3.5v3H14"></path>
+          <circle cx="6" cy="17.5" r="2"></circle>
+          <circle cx="17.5" cy="17.5" r="2"></circle>
+        </svg>
+        <span class="stop end"></span>
+      </div>
+    </div>
+
+    <small>© TruckTrack · Group 3</small>
+  </aside>
+
+  <main class="panel">
+    <section class="card" aria-labelledby="register-title">
+      <h1 id="register-title">Create your account</h1>
+      <p class="lead">It only takes a minute.</p>
+
+      @if (formError()) {
+        <div class="alert danger" role="alert">{{ formError() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <div class="field">
+          <label for="fullName">Full name</label>
+          <input
+            id="fullName"
+            type="text"
+            formControlName="fullName"
+            autocomplete="name"
+            [class.invalid]="error('fullName')"
+            (input)="clearServerError('fullName')"
+            aria-describedby="fullName-error"
+          />
+          @if (error('fullName')) {
+            <p id="fullName-error" class="error">{{ error('fullName') }}</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="name@company.com"
+            [class.invalid]="error('email')"
+            (input)="clearServerError('email')"
+            aria-describedby="email-error"
+          />
+          @if (error('email')) {
+            <p id="email-error" class="error">{{ error('email') }}</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="phoneNumber">Phone number</label>
+          <input
+            id="phoneNumber"
+            type="tel"
+            formControlName="phoneNumber"
+            autocomplete="tel"
+            placeholder="07XXXXXXXX"
+            [class.invalid]="error('phoneNumber')"
+            (input)="clearServerError('phoneNumber')"
+            aria-describedby="phone-error"
+          />
+          @if (error('phoneNumber')) {
+            <p id="phone-error" class="error">{{ error('phoneNumber') }}</p>
+          }
+        </div>
+
+        <div class="two-cols">
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="password"
+                autocomplete="new-password"
+                placeholder="At least 8 characters"
+                [class.invalid]="error('password')"
+                (input)="clearServerError('password')"
+                aria-describedby="password-error"
+              />
+              <button
+                type="button"
+                class="toggle"
+                (click)="showPassword.set(!showPassword())"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              >
+                {{ showPassword() ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+            @if (error('password')) {
+              <p id="password-error" class="error">{{ error('password') }}</p>
+            }
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm password</label>
+            <input
+              id="confirmPassword"
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="confirmPassword"
+              autocomplete="new-password"
+              [class.invalid]="error('confirmPassword')"
+              (input)="clearServerError('confirmPassword')"
+              aria-describedby="confirm-error"
+            />
+            @if (error('confirmPassword')) {
+              <p id="confirm-error" class="error">{{ error('confirmPassword') }}</p>
+            }
+          </div>
+        </div>
+
+        <button type="submit" class="btn" [disabled]="loading()">
+          @if (loading()) {
+            <span class="spinner" aria-hidden="true"></span> Creating account…
+          } @else {
+            Create account
+          }
+        </button>
+      </form>
+
+      <p class="switch">Already have an account? <a routerLink="/login" class="link">Log in</a></p>
+    </section>
+  </main>
+</div>

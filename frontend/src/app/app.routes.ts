@@ -11,13 +11,20 @@ export const routes: Routes = [
     children: [
       { path: '', component: Home },
       { path: 'about', loadComponent: () => import('./Pages/about/about').then((m) => m.About) },
-      { path: 'contact', loadComponent: () => import('./Pages/contact/contact').then((m) => m.Contact) },
+      {
+        path: 'contact',
+        loadComponent: () => import('./Pages/contact/contact').then((m) => m.Contact),
+      },
     ],
   },
   {
-    // full-screen design with its own header/footer, so it lives outside PublicLayout
+    // auth pages are full-screen with their own design, so they live outside PublicLayout
     path: 'login',
-    loadComponent: () => import('./Pages/login/login').then((m) => m.Login),
+    loadComponent: () => import('./Pages/auth/login/login').then((m) => m.Login),
+  },
+  {
+    path: 'register',
+    loadComponent: () => import('./Pages/auth/register/register').then((m) => m.Register),
   },
   {
     path: 'change-password',
@@ -47,7 +54,10 @@ export const routes: Routes = [
       {
         path: 'my-dashboard',
         canActivate: [roleGuard(['Driver'])],
-        loadComponent: () => import('./Pages/my-trip/driver-dashboard/driver-dashboard').then((m) => m.DriverDashboardCards),
+        loadComponent: () =>
+          import('./Pages/my-trip/driver-dashboard/driver-dashboard').then(
+            (m) => m.DriverDashboardCards,
+          ),
       },
       {
         path: 'my-trips',

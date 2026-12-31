@@ -3,7 +3,13 @@ import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { LoginRequest, LoginResponse, UserRole } from '../models/auth.models';
+import {
+  LoginRequest,
+  LoginResponse,
+  RegisterRequest,
+  RegisterResponse,
+  UserRole,
+} from '../models/auth.models';
 
 @Service()
 export class AuthService {
@@ -14,6 +20,10 @@ export class AuthService {
     return this.http
       .post<LoginResponse>(`${environment.apiUrl}/auth/login`, body)
       .pipe(tap((res) => this.saveSession(res))); // tap allows us to save the token.
+  }
+  // creates a Driver account, the user logs in afterwards
+  register(body: RegisterRequest): Observable<RegisterResponse> {
+    return this.http.post<RegisterResponse>(`${environment.apiUrl}/auth/register`, body);
   }
   // the token info is part of every http request.
   getToken(): string | null {

@@ -13,3 +13,19 @@ export interface LoginResponse {
   role: UserRole;
   mustChangePassword: boolean;
 }
+
+// what we send to POST /api/auth/register
+export interface RegisterRequest {
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  password: string;
+  confirmPassword: string;
+}
+
+// what the API returns after a successful registration
+export interface RegisterResponse {
+  id: number;
+  fullName: string;
+  email: string;
+}

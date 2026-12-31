@@ -1,0 +1,484 @@
+/* I want shared look for Register, Login, Forgot password and Reset password */
+/* Shared look for Register, Login, Forgot password and Reset password */
+:host {
+  --navy: #0a1426;
+  --navy-2: #13213f;
+  --blue: #1245ff;
+  --blue-dark: #0b35d6;
+  --ink: #101828;
+  --muted: #5b6478;
+  --line: #d9deea;
+  --bg: #f4f6fb;
+  --error: #d92d20;
+  --error-bg: #fef3f2;
+  --success: #067647;
+  --success-bg: #ecfdf3;
+
+  /* fills the window on its own, so the default body margin never shows */
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  display: block;
+  font-family: Roboto, system-ui, sans-serif;
+  color: var(--ink);
+}
+
+.auth {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  background: var(--bg);
+}
+
+/* ---------- brand side ---------- */
+.brand {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px clamp(28px, 4vw, 64px);
+  color: #fff;
+  /* calm, dark top-left -> saturated electric blue bottom-right */
+  background:
+    radial-gradient(75% 60% at 100% 100%, rgba(77, 121, 255, 0.75), transparent 70%),
+    radial-gradient(55% 45% at 85% 70%, rgba(123, 92, 255, 0.45), transparent 70%),
+    radial-gradient(60% 50% at 0% 0%, rgba(18, 69, 255, 0.18), transparent 70%),
+    linear-gradient(150deg, #070f1e 0%, var(--navy) 40%, #12266b 100%);
+}
+
+.brand > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* soft glow that slowly breathes in the saturated corner */
+.brand::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  right: -20%;
+  bottom: 10%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(61, 107, 255, 0.55), transparent 65%);
+  filter: blur(30px);
+  animation: breathe 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* layered waves: faint on the left, strong on the right (the mask does the fade) */
+.waves {
+  position: absolute !important;
+  z-index: 0 !important;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0.65) 45%,
+    #000 85%
+  );
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.65) 45%, #000 85%);
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  animation: flow linear infinite;
+}
+
+.wave.w1 {
+  height: 100%;
+  fill: rgba(61, 107, 255, 0.28);
+  animation-duration: 26s;
+}
+
+.wave.w2 {
+  height: 78%;
+  fill: rgba(123, 92, 255, 0.38);
+  animation-duration: 19s;
+  animation-direction: reverse;
+}
+
+.wave.w3 {
+  height: 55%;
+  fill: rgba(18, 69, 255, 0.65);
+  animation-duration: 13s;
+}
+
+.wave.w4 {
+  height: 34%;
+  fill: rgba(77, 121, 255, 0.55);
+  animation-duration: 9s;
+  animation-direction: reverse;
+}
+
+@keyframes flow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  text-decoration: none;
+  font:
+    700 22px Poppins,
+    sans-serif;
+}
+
+.brand h2 {
+  margin: 0 0 12px;
+  font:
+    600 clamp(28px, 3vw, 40px) / 1.15 Poppins,
+    sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.brand p {
+  margin: 0;
+  max-width: 380px;
+  color: #b4bed6;
+  line-height: 1.6;
+}
+
+/* dashed route with a truck driving along it */
+.route {
+  position: relative;
+  height: 64px;
+  margin-top: 36px;
+}
+
+.route::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 2px dashed rgba(255, 255, 255, 0.25);
+}
+
+.route .stop {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 5px rgba(18, 69, 255, 0.25);
+}
+
+.route .stop.end {
+  right: 0;
+  background: #fff;
+}
+
+.route .truck {
+  position: absolute;
+  top: 50%;
+  margin-top: -16px;
+  animation: drive 12s ease-in-out infinite;
+}
+
+/* drives forward only: fades in at the start, fades out at the end, then starts again */
+@keyframes drive {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 32px);
+    opacity: 0;
+  }
+}
+
+.brand small {
+  color: #7e89a6;
+}
+
+/* ---------- form side ---------- */
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+}
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  padding: 28px 32px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 20px 50px rgba(16, 24, 40, 0.08);
+}
+
+.card h1 {
+  margin: 0 0 4px;
+  font:
+    600 26px Poppins,
+    sans-serif;
+  letter-spacing: -0.4px;
+}
+
+.card .lead {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* two fields side by side (password + confirm) on wide screens */
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font:
+    500 14px Poppins,
+    sans-serif;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.field input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  font:
+    400 15px Roboto,
+    sans-serif;
+  color: var(--ink);
+  background: #fff;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(18, 69, 255, 0.12);
+}
+
+.field input.invalid {
+  border-color: var(--error);
+}
+
+.field input.invalid:focus {
+  box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.12);
+}
+
+.field input:disabled {
+  background: var(--bg);
+}
+
+.input-wrap input {
+  padding-right: 64px;
+}
+
+.toggle {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--blue);
+  font:
+    500 13px Poppins,
+    sans-serif;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: rgba(18, 69, 255, 0.08);
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--error);
+}
+
+.alert {
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.alert.danger {
+  background: var(--error-bg);
+  color: var(--error);
+}
+
+.alert.success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.row-between {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+
+.btn {
+  height: 48px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--blue);
+  color: #fff;
+  font:
+    600 15px Poppins,
+    sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: background 0.15s;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--blue-dark);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.switch {
+  margin: 16px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+a.link {
+  color: var(--blue);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+a.link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 860px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .brand {
+    padding: 22px 20px 34px;
+    gap: 0;
+  }
+
+  .waves {
+    height: 85%;
+  }
+
+  .brand .pitch,
+  .brand small {
+    display: none;
+  }
+
+  .panel {
+    align-items: flex-start;
+    padding: 24px 16px 40px;
+  }
+
+  .card {
+    padding: 28px 20px;
+  }
+
+  .card h1 {
+    font-size: 24px;
+  }
+
+  .two-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route .truck,
+  .spinner,
+  .wave,
+  .brand::after {
+    animation: none;
+  }
+}

@@ -18,6 +18,23 @@ namespace TruckTrack.API.Controllers
             return Ok(await authService.LoginAsync(dto));
         }
 
+        // status always 200 with the same message whether the email is registered or not
+        [AllowAnonymous]
+        [HttpPost("forgot-password")]
+        public async Task<ActionResult> ForgotPassword(ForgotPasswordRequestDto dto)
+        {
+            await authService.ForgotPasswordAsync(dto);
+            return Ok(new { message = "If this email is registered, we have sent a reset link to it." });
+        }
+
+        [AllowAnonymous]
+        [HttpPost("reset-password")]
+        public async Task<ActionResult> ResetPassword(ResetPasswordRequestDto dto)
+        {
+            await authService.ResetPasswordAsync(dto);
+            return NoContent();
+        }
+
         [Authorize(Roles = RoleNames.Admin)]
         [HttpPost("accounts")]
         public async Task<ActionResult<CreateAccountResponseDto>> CreateAccount(CreateAccountRequestDto dto)

@@ -15,6 +15,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(user => user.PhotoUrl).HasMaxLength(500);
         builder.Property(user => user.LicenceNumber).HasMaxLength(100);
         builder.Property(user => user.LicenceExpiry).HasColumnType("date");
+        builder.Property(user => user.PasswordResetTokenHash).HasMaxLength(64);
 
         builder.HasIndex(user => user.Email).IsUnique();
         builder.HasIndex(user => user.LicenceNumber).IsUnique();

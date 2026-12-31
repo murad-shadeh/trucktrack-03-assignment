@@ -42,8 +42,11 @@ namespace TruckTrack.Infra.Repository
                 .OrderBy(u => u.Id)
                 .ToListAsync();
         }
-
-        // this returns only the role not the uses as well.
+        public async Task<User?> GetByResetTokenHashAsync(string tokenHash)
+        {
+            return await db.Users.FirstOrDefaultAsync(u => u.PasswordResetTokenHash == tokenHash);
+        }
+        // this returns only the role not the user as well.
         public async Task<Role?> GetRoleByNameAsync(string roleName)
         {
             var normalizedRoleName = roleName.Trim().ToLower();
@@ -72,13 +75,13 @@ namespace TruckTrack.Infra.Repository
                 .ToListAsync();
         }
         public async Task<List<User>> GetDriversAsync()
-{
-    return await db.Users
-        .AsNoTracking()
-        .Where(u => u.Role.Name == RoleNames.Driver)
-        .OrderBy(u => u.FullName)
-        .ThenBy(u => u.Id)
-        .ToListAsync();
-}
+        {
+            return await db.Users
+                .AsNoTracking()
+                .Where(u => u.Role.Name == RoleNames.Driver)
+                .OrderBy(u => u.FullName)
+                .ThenBy(u => u.Id)
+                .ToListAsync();
+        }
     }
 }

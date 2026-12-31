@@ -1,5 +1,4 @@
-﻿
-using TruckTrack.Core.Entities;
+﻿using TruckTrack.Core.Entities;
 
 namespace TruckTrack.Core.Repository
 {
@@ -7,6 +6,8 @@ namespace TruckTrack.Core.Repository
     {
         Task<User?> GetByEmailAsync(string email);
         Task<User?> GetByIdAsync(int id);
+        // tracked so the service can save the new password [as no tracking omitted]
+        Task<User?> GetByResetTokenHashAsync(string tokenHash);
         Task<Role?> GetRoleByNameAsync(string roleName);
         Task AddAsync(User user);
         Task SaveChangesAsync();

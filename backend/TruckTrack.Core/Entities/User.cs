@@ -14,5 +14,8 @@
         public DateTime? LicenceExpiry { get; set; }
         public bool IsActive { get; set; } = true;
         public bool MustChangePassword { get; set; } = true;
+        // forgot password.. we keep only a hash of the token and it expires after 15 minutes
+        public string? PasswordResetTokenHash { get; set; }
+        public DateTime? PasswordResetTokenExpiresAt { get; set; }
     }
 }

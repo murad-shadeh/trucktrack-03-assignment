@@ -30,5 +30,9 @@
 
     public record RegisterResponseDto(int Id, string FullName, string Email);
 
+    // Forgot password
+    public record ForgotPasswordRequestDto(string Email);
+
+    public record ResetPasswordRequestDto(string Token, string NewPassword, string ConfirmPassword);
 
 }

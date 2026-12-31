@@ -1,6 +1,7 @@
 ﻿using TruckTrack.Core.Entities;
 
 namespace TruckTrack.Core.Service;
+
 public interface IEmailService
 {
     // send the email
@@ -9,4 +10,6 @@ public interface IEmailService
     Task SendTripStartedAsync(Trip trip);
     // send email it's delivered
     Task SendTripDeliveredAsync(Trip trip);
+    // send the forgot password link
+    Task SendPasswordResetAsync(User user, string token);
 }

@@ -70,3 +70,30 @@ public class RegisterRequestDtoValidator : AbstractValidator<RegisterRequestDto>
             .Equal(dto => dto.Password).WithMessage("Passwords do not match.");
     }
 }
+
+public class ForgotPasswordRequestDtoValidator : AbstractValidator<ForgotPasswordRequestDto>
+{
+    public ForgotPasswordRequestDtoValidator()
+    {
+        RuleFor(dto => dto.Email)
+            .NotEmpty().WithMessage("Email is required.")
+            .EmailAddress().WithMessage("Email is not valid.");
+    }
+}
+
+public class ResetPasswordRequestDtoValidator : AbstractValidator<ResetPasswordRequestDto>
+{
+    public ResetPasswordRequestDtoValidator()
+    {
+        RuleFor(dto => dto.Token)
+            .NotEmpty().WithMessage("The reset link is invalid.");
+
+        RuleFor(dto => dto.NewPassword)
+            .NotEmpty().WithMessage("Password is required.")
+            .MinimumLength(8).WithMessage("Password must be at least 8 characters.");
+
+        RuleFor(dto => dto.ConfirmPassword)
+            .NotEmpty().WithMessage("Please confirm your password.")
+            .Equal(dto => dto.NewPassword).WithMessage("Passwords do not match.");
+    }
+}

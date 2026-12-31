@@ -8,6 +8,7 @@ import {
   LoginResponse,
   RegisterRequest,
   RegisterResponse,
+  ResetPasswordRequest,
   UserRole,
 } from '../models/auth.models';
 
@@ -24,6 +25,18 @@ export class AuthService {
   // creates a Driver account, the user logs in afterwards
   register(body: RegisterRequest): Observable<RegisterResponse> {
     return this.http.post<RegisterResponse>(`${environment.apiUrl}/auth/register`, body);
+  }
+
+  // always answers the same way whether the email is registered or not
+  // the message here as the api returns
+  forgotPassword(email: string): Observable<{ message: string }> {
+    return this.http.post<{ message: string }>(`${environment.apiUrl}/auth/forgot-password`, {
+      email,
+    });
+  }
+  // sets the new password with the token from the email link
+  resetPassword(body: ResetPasswordRequest): Observable<void> {
+    return this.http.post<void>(`${environment.apiUrl}/auth/reset-password`, body);
   }
   // the token info is part of every http request.
   getToken(): string | null {

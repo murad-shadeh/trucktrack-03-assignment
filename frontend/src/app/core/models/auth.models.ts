@@ -29,3 +29,10 @@ export interface RegisterResponse {
   fullName: string;
   email: string;
 }
+
+// what we send to POST /api/auth/reset-password
+export interface ResetPasswordRequest {
+  token: string;
+  newPassword: string;
+  confirmPassword: string;
+}
